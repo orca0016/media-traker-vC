@@ -1,0 +1,72 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+      - name: Install dependencies
+        run: npm ci
+      - name: Build and sync Capacitor
+        run: node scripts/build-cap.mjs
+      - name: Set version code
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re
+          path = pathlib.Path("android/app/build.gradle")
+          text = path.read_text()
+          text, count = re.subn(r"(?m)^(\s*versionCode\s+)\d+", lambda m: m.group(1) + os.environ["GITHUB_RUN_NUMBER"], text, count=1)
+          if count != 1:
+              raise SystemExit("Could not find Android versionCode")
+          path.write_text(text)
+          PY
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+      - name: Sign with persistent key when configured
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          input=android/app/build/outputs/apk/debug/app-debug.apk
+          output=watchbox.apk
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::warning::No persistent keystore configured. This APK uses a temporary debug key and may not update a previous installation."
+            cp "$input" "$output"
+          else
+            : "${KEYSTORE_PASSWORD:?Missing KEYSTORE_PASSWORD}" "${KEY_ALIAS:?Missing KEY_ALIAS}" "${KEY_PASSWORD:?Missing KEY_PASSWORD}"
+            key="$RUNNER_TEMP/watchbox.keystore"
+            trap 'rm -f "$key"' EXIT
+            printf '%s' "$KEYSTORE_B64" | base64 --decode > "$key"
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$key" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD --out "$output" "$input"
+          fi
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$output"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watchbox-apk
+          path: watchbox.apk
+          if-no-files-found: error

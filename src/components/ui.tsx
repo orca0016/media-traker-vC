@@ -212,10 +212,10 @@ export function Toggle({ value, onChange }: { value: boolean; onChange: (v: bool
         haptic("light");
         onChange(!value);
       }}
-      className={cn("relative h-7 w-12 shrink-0 rounded-full transition-colors duration-200", value ? "grad" : "bg-surface2")}
+      className={cn("relative h-7 w-12 shrink-0 overflow-hidden rounded-full transition-colors duration-200", value ? "grad" : "bg-surface2")}
       style={{ direction: "ltr" }}
     >
-      <span className="absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-transform duration-200" style={{ transform: `translateX(${value ? 22 : 2}px)`, transitionTimingFunction: "var(--ease)" }} />
+      <span className="absolute left-0 top-0.5 h-6 w-6 rounded-full bg-white shadow transition-transform duration-200" style={{ transform: `translateX(${value ? 22 : 2}px)`, transitionTimingFunction: "var(--ease)" }} />
     </button>
   );
 }

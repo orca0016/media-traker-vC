@@ -6,7 +6,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "android:build": "node scripts/build-cap.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.6.11",
