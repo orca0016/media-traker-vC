@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { db, setEpisodeWatched, touchSession, type Cue, type SubRec } from "@/lib/db";
 import { nav, toast } from "@/lib/nav";
 import { ML, haptic, isNative, openExternalApp, pickSubtitleFile, pickVideos, screen, sources, srcFor } from "@/lib/native";
+import type { PlayerOrientation } from "@/lib/orientation";
 import { updateSettings, useSettings } from "@/lib/settings";
 import { activeCues, decodeBytes, parseSubs } from "@/lib/subtitles";
 import { baseName, cn, fa, fmtTime } from "@/lib/utils";
@@ -374,7 +375,7 @@ export default function Player({ startKey, queue }: { startKey: string; queue: s
     if (wasMode === "v") return;
     if (locked) return setUi((u) => !u);
     const now = Date.now();
-    const dbl = now - gg.lastTap < 320 && (gg.lastSide === gg.side || gg.timer === null);
+    const dbl = now - gg.lastTap < 320 && gg.lastSide === gg.side;
     if (dbl) {
       if (gg.timer) clearTimeout(gg.timer);
       gg.timer = null;
@@ -609,7 +610,7 @@ export default function Player({ startKey, queue }: { startKey: string; queue: s
               {label}
             </button>
           ))}
-          <button className="btn btn-soft w-full" onClick={() => { updateSettings({ orientationMode: orient === "portrait" ? "portrait" : orient === "auto" || orient === "locked" ? "auto" : "landscape" }); toast("به‌عنوان پیش‌فرض ذخیره شد"); }}>
+          <button className="btn btn-soft w-full" onClick={() => { updateSettings({ orientationMode: orient as PlayerOrientation }); toast("به‌عنوان پیش‌فرض ذخیره شد"); }}>
             ذخیره به‌عنوان پیش‌فرض پلیر
           </button>
         </div>

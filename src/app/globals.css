@@ -253,3 +253,8 @@ input[type="range"]::-webkit-slider-thumb {
     transition-duration: 0.01ms !important;
   }
 }
+
+.search-input { display: flex; align-items: center; gap: 9px; width: 100%; padding: 0 13px; border: 1px solid transparent; border-radius: 14px; background: var(--surface2); color: var(--muted); transition: border-color .15s, box-shadow .15s; }
+.search-input > svg { flex: 0 0 auto; }
+.search-input > input, .search-input > input:focus { min-width: 0; width: 0; flex: 1; padding: 11px 0; border: 0; outline: none; background: transparent; color: var(--text); box-shadow: none; font-size: 15px; }
+.search-input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 15%, transparent); }

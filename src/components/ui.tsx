@@ -1,6 +1,6 @@
 "use client";
 import { AnimatePresence, motion, useDragControls } from "motion/react";
-import { ChevronRight, Star, X } from "lucide-react";
+import { ChevronRight, Search, Star, X } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { registerConfirm, registerToast, type ConfirmOpts } from "@/lib/nav";
 import { cn, fa, ratingColor } from "@/lib/utils";
@@ -361,4 +361,8 @@ export function RatingInput({ value, onChange }: { value?: number; onChange: (v?
       <Slider value={v} min={0} max={10} step={0.5} onChange={(x) => onChange(x === 0 ? undefined : x)} />
     </div>
   );
+}
+
+export function SearchInput({ value, onChange, placeholder }: { value: string; onChange: (value: string) => void; placeholder: string }) {
+  return <label className="search-input"><Search size={18} aria-hidden="true" /><input value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} aria-label={placeholder} /></label>;
 }

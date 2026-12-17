@@ -228,8 +228,15 @@ public class MediaLibraryPlugin extends Plugin {
     @PluginMethod
     public void setOrientation(PluginCall call) {
         String mode = call.getString("mode", "auto");
-        int orientation = "landscape".equals(mode) ? ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE :
-            "portrait".equals(mode) ? ActivityInfo.SCREEN_ORIENTATION_PORTRAIT : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
+        int orientation;
+        switch (mode) {
+            case "landscape": orientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE; break;
+            case "landscapeLeft": orientation = ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE; break;
+            case "landscapeRight": orientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE; break;
+            case "portrait": orientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT; break;
+            case "locked": orientation = ActivityInfo.SCREEN_ORIENTATION_LOCKED; break;
+            default: orientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
+        }
         getActivity().runOnUiThread(() -> getActivity().setRequestedOrientation(orientation));
         call.resolve();
     }

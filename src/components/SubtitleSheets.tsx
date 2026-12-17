@@ -1,4 +1,5 @@
 "use client";
+import { SearchInput } from "./ui";
 import { Captions, Clock, FileUp, Paintbrush, Pencil, Plus, Save, Share2, Trash2, Search, Crosshair } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Cue } from "@/lib/db";
@@ -107,8 +108,7 @@ export function SubEditorSheet({ open, onClose, ctl, getTime, seek }: { open: bo
     <Sheet open={open} onClose={onClose} title="ویرایش زیرنویس" tall z={85}>
       <div className="mb-3 flex gap-2">
         <div className="relative flex-1">
-          <Search size={16} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-muted" />
-          <input className="input !py-2.5 ps-9" placeholder="جستجو در متن…" value={q} onChange={(e) => setQ(e.target.value)} />
+          <SearchInput value={q} onChange={setQ} placeholder="جستجو در متن…" />
         </div>
         <button className="btn btn-soft !px-3" onClick={jump} aria-label="رفتن به خط فعلی"><Crosshair size={18} /></button>
         <button className="btn btn-soft !px-3" onClick={() => setDraft((d) => [...d, { s: nowT(), e: nowT() + 2, t: "" }].sort((a, b) => a.s - b.s))} aria-label="افزودن"><Plus size={18} /></button>

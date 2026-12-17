@@ -1,4 +1,5 @@
 "use client";
+import { SearchInput } from "./ui";
 import { LayoutGrid, List, Plus, Radio, Search, Star, Heart, Clapperboard } from "lucide-react";
 import { useMemo, useState } from "react";
 import { STATUS_LABEL, TYPE_LABEL, type Status, type Title, type TitleType } from "@/lib/db";
@@ -135,8 +136,7 @@ export default function TitlesTab() {
       />
       <div className="space-y-2.5 px-4 pb-2">
         <div className="relative">
-          <Search size={18} className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-muted" />
-          <input className="input ps-10" placeholder="جستجو در نام، ژانر…" value={q} onChange={(e) => setQ(e.target.value)} />
+          <SearchInput value={q} onChange={setQ} placeholder="جستجو در نام، ژانر…" />
         </div>
         <div className="scroll -mx-4 flex gap-2 px-4 pb-0.5">
           <Chip active={status === "all"} onClick={() => setStatus("all")}>همه</Chip>

@@ -3,6 +3,7 @@ import { Bell, Captions, CheckCircle2, ChevronLeft, Film, Palette, Smartphone, V
 import { ML, isNative } from "@/lib/native";
 import { nav, toast } from "@/lib/nav";
 import { notifPermission, rescheduleAll, testNotification } from "@/lib/notify";
+import { ORIENTATION_OPTIONS } from "@/lib/orientation";
 import { ACCENTS, updateSettings, useSettings } from "@/lib/settings";
 import { cn, fa } from "@/lib/utils";
 import { Row, ScreenHeader, Segmented, SectionTitle, Slider, Stepper, Toggle } from "./ui";
@@ -56,7 +57,7 @@ export default function SettingsScreen() {
           </div>
           <div className="px-4 py-3.5">
             <p className="mb-2 text-[15px] font-semibold">جهت صفحه هنگام شروع پخش</p>
-            <Segmented value={s.orientationMode} onChange={(v) => updateSettings({ orientationMode: v })} options={[{ id: "auto", label: "خودکار" }, { id: "landscape", label: "افقی" }, { id: "portrait", label: "عمودی" }]} />
+            <div className="grid grid-cols-2 gap-2">{ORIENTATION_OPTIONS.map(({ id, label }) => <button key={id} onClick={() => updateSettings({ orientationMode: id })} className={cn("rounded-xl p-2 text-sm", s.orientationMode === id ? "grad text-white" : "bg-surface2")}>{label}</button>)}</div>
           </div>
           <div className="px-4 py-3.5">
             <p className="mb-1 text-[15px] font-semibold">سرعت پیش‌فرض: {fa(s.defaultSpeed)}x</p>

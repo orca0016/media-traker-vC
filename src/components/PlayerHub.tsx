@@ -1,4 +1,5 @@
 "use client";
+import { SearchInput } from "./ui";
 import { useLiveQuery } from "dexie-react-hooks";
 import { Check, ChevronLeft, FolderOpen, Folder, Heart, History, ImageIcon, ListVideo, MoreVertical, Play, Plus, RefreshCw, Search, Trash2, Video, ShieldAlert } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -201,8 +202,7 @@ export default function PlayerHub() {
       </div>
       {showSearch && (
         <div className="relative px-4 pb-2">
-          <Search size={17} className="pointer-events-none absolute start-7 top-1/2 -translate-y-[60%] text-muted" />
-          <input className="input !py-2.5 ps-10" placeholder="جستجوی ویدیو…" value={q} onChange={(e) => setQ(e.target.value)} />
+          <SearchInput value={q} onChange={setQ} placeholder="جستجوی ویدیو…" />
         </div>
       )}
 

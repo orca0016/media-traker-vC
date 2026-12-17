@@ -13,13 +13,15 @@ export interface SubStyle {
   lineHeight: number;
 }
 
+import type { PlayerOrientation } from "./orientation";
+
 export interface Settings {
   theme: "dark" | "light" | "system";
   accent: string;
   seekSeconds: number;
   externalUsesInternal: boolean; // open files coming from other apps with our player
   autoResume: boolean;
-  orientationMode: "auto" | "landscape" | "portrait";
+  orientationMode: PlayerOrientation;
   defaultSpeed: number;
   gestures: boolean;
   keepAwake: boolean;
