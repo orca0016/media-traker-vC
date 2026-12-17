@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface2);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent2);
+  --font-sans: "Vazirmatn Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  --bg: #0b0b10;
+  --surface: #14141c;
+  --surface2: #1e1e2a;
+  --text: #f3f3f8;
+  --muted: #8f8fa3;
+  --border: rgba(255, 255, 255, 0.075);
+  --accent: #7c5cff;
+  --accent2: #22d3ee;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #f4f4f9;
+  --surface: #ffffff;
+  --surface2: #ebebf3;
+  --text: #14141c;
+  --muted: #6b6b80;
+  --border: rgba(20, 20, 40, 0.08);
+  --shadow: 0 10px 30px rgba(30, 30, 60, 0.12);
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+}
+body {
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.gpu {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* surfaces */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+.press {
+  transition: transform 0.18s var(--ease), opacity 0.18s;
+}
+.press:active {
+  transform: scale(0.96);
+  opacity: 0.85;
+}
+.grad {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+}
+.grad-text {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 11px 14px;
+  color: var(--text);
+  outline: none;
+  font-size: 15px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.input:focus {
+  border-color: var(--accent);
+}
+.input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 14px;
+  padding: 11px 18px;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  transition: transform 0.18s var(--ease), opacity 0.18s;
+}
+.btn:active {
+  transform: scale(0.96);
+  opacity: 0.9;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+}
+.btn-soft {
+  background: var(--surface2);
+  color: var(--text);
+}
+.btn-danger {
+  background: rgba(239, 68, 68, 0.14);
+  color: #f87171;
+}
+
+/* list entrance */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.anim-up {
+  animation: fadeUp 0.42s var(--ease) both;
+  animation-delay: calc(min(var(--i, 0), 12) * 36ms);
+}
+.anim-fade {
+  animation: fadeIn 0.3s ease both;
+}
+.anim-pop {
+  animation: pop 0.35s var(--ease) both;
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface2) 25%, var(--surface) 50%, var(--surface2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 88px;
+}
+
+/* range input */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+  width: 100%;
+  direction: ltr;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--accent) var(--p, 0%), var(--surface2) var(--p, 0%));
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.safe-top {
+  padding-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+}
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+}
+
+/* player */
+.player-root {
+  direction: ltr;
+}
+.sub-text {
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

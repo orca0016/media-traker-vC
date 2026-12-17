@@ -1,0 +1,25 @@
+# deps
+node_modules
+# next
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+# env
+.env
+.env.*
+
+android
+android/.gradle
+android/build
+android/app/build
+android/local.properties
+android/.idea
+android/captures
+*.apk
+*.aab
+*.keystore
+*.jks
+# misc
+.DS_Store
+npm-debug.log*
