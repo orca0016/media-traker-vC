@@ -202,6 +202,7 @@ export async function scanLibrary(ask = true) {
     setLib({ status: "ready", items: r.items });
   } catch {
     setLib({ status: "denied", items: [] });
+    if (ask) toast("دسترسی رسانه داده نشد. در صورت نمایش‌ندادن پنجره، مجوز را از تنظیمات برنامه فعال کنید.");
   }
 }
 

@@ -19,3 +19,4 @@ try {
 if (!existsSync("out/index.html")) throw new Error("Next.js did not produce out/index.html");
 if (!existsSync("android")) execSync("npx cap add android", { stdio: "inherit" });
 execSync("npx cap sync android", { stdio: "inherit" });
+execSync("node scripts/setup-native.mjs", { stdio: "inherit" });

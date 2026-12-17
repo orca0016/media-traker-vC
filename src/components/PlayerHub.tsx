@@ -4,7 +4,7 @@ import { Check, ChevronLeft, FolderOpen, Folder, Heart, History, ImageIcon, List
 import { useEffect, useMemo, useRef, useState } from "react";
 import { db, videoKey, type Playlist, type VideoRec } from "@/lib/db";
 import { nav, toast, confirmDialog, useNav } from "@/lib/nav";
-import { fetchImages, haptic, hasSource, imageStore, isNative, pickVideos, pickWeb, playKeys, scanLibrary, sources, useLibrary } from "@/lib/native";
+import { ML, fetchImages, haptic, hasSource, imageStore, isNative, pickVideos, pickWeb, playKeys, scanLibrary, sources, useLibrary } from "@/lib/native";
 import { baseName, cn, fa, fmtBytes, fmtTime, relTime } from "@/lib/utils";
 import { Chip, Empty, IconBtn, Progress, ScreenHeader, Sheet } from "./ui";
 import VideoThumb from "./VideoThumb";
@@ -211,7 +211,7 @@ export default function PlayerHub() {
           <div className="card anim-up mb-3 flex items-center gap-3 p-4">
             <ShieldAlert className="shrink-0 text-amber-400" />
             <p className="flex-1 text-[13px] leading-6">برای نمایش ویدیوهای گوشی، دسترسی به رسانه لازم است.</p>
-            <button className="btn btn-primary !px-4 !py-2 text-[13px]" onClick={() => scanLibrary(true)}>اجازه</button>
+            <div className="flex shrink-0 flex-col gap-1"><button className="btn btn-primary !px-4 !py-2 text-[13px]" onClick={() => scanLibrary(true)}>اجازه</button><button className="text-[11px] text-muted" onClick={() => ML.openDefaultSettings().catch(() => {})}>تنظیمات مجوز</button></div>
           </div>
         )}
 
